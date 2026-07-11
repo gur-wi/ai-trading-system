@@ -1,0 +1,45 @@
+mode: research
+
+symbols:
+  - EURUSD.r
+  - GBPUSD.r
+  - USDJPY.r
+  - XAUUSD.r
+
+timeframes:
+  trend: H4
+  setup: H1
+  confirmation: M15
+
+history_bars:
+  H4: 5000
+  H1: 20000
+  M15: 30000
+
+strategy:
+  ema_fast: 20
+  ema_slow: 50
+  atr_period: 14
+  swing_lookback: 3
+  structure_swings: 4
+  fib_zone_min: 0.50
+  fib_zone_max: 0.618
+  minimum_score: 70
+  minimum_rr: 2.0
+  require_m15_confirmation: true
+  require_structure_alignment: true
+  require_bos: false
+
+risk:
+  risk_per_trade_pct: 0.25
+  gold_risk_per_trade_pct: 0.20
+  max_spread_points:
+    EURUSD.r: 25
+    GBPUSD.r: 35
+    USDJPY.r: 30
+    XAUUSD.r: 80
+
+backtest:
+  max_holding_bars: 120
+  same_bar_policy: stop_first
+  warmup_bars: 400
